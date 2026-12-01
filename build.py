@@ -71,6 +71,14 @@ CONTENT = {
                 "links": [("Website", "https://getworktick.com"), ("Google Play", "https://play.google.com/store/apps/details?id=com.getworktick.app")],
             },
             {
+                "name": "Spendix",
+                "status": "On Google Play",
+                "live": True,
+                "text": "Budget app with no account and no bank connection: quick expense entry, purchases in any currency converted at the rate of the day, monthly and per-category budgets, six-month trends, debts and CSV export. All data stays on the phone.",
+                "stack": "",
+                "links": [("Google Play", "https://play.google.com/store/apps/details?id=com.fedchuk.spendix")],
+            },
+            {
                 "name": "Passly",
                 "status": "Open source",
                 "live": False,
@@ -85,22 +93,6 @@ CONTENT = {
                 "text": "Vocabulary trainer with flashcards and spaced repetition: picks your level on start, schedules reviews and tracks progress.",
                 "stack": "Compose Multiplatform, Room, Koin, MVI",
                 "links": [("Source code", "https://github.com/fedchuk/Wordstack")],
-            },
-            {
-                "name": "Workio",
-                "status": "In development",
-                "live": False,
-                "text": "Workspace app for teams with sign-up, onboarding, password recovery and invitations, backed by its own REST server.",
-                "stack": "Compose Multiplatform, Ktor, GitHub Actions",
-                "links": [],
-            },
-            {
-                "name": "Spendix",
-                "status": "In development",
-                "live": False,
-                "text": "Personal expense tracker.",
-                "stack": "Kotlin Multiplatform",
-                "links": [],
             },
         ],
         "experience_title": "Experience",
@@ -178,6 +170,14 @@ CONTENT = {
                 "links": [("Сайт", "https://getworktick.com"), ("Google Play", "https://play.google.com/store/apps/details?id=com.getworktick.app")],
             },
             {
+                "name": "Spendix",
+                "status": "У Google Play",
+                "live": True,
+                "text": "Бюджет без акаунта й підключення до банку: швидке додавання витрат, покупки в будь-якій валюті за курсом на дату, місячні бюджети й ліміти за категоріями, тренди за пів року, борги та експорт у CSV. Усі дані лишаються на телефоні.",
+                "stack": "",
+                "links": [("Google Play", "https://play.google.com/store/apps/details?id=com.fedchuk.spendix")],
+            },
+            {
                 "name": "Passly",
                 "status": "Відкритий код",
                 "live": False,
@@ -192,22 +192,6 @@ CONTENT = {
                 "text": "Тренажер англійських слів із картками та інтервальним повторенням: визначає рівень на старті, планує повторення й показує прогрес.",
                 "stack": "Compose Multiplatform, Room, Koin, MVI",
                 "links": [("Код", "https://github.com/fedchuk/Wordstack")],
-            },
-            {
-                "name": "Workio",
-                "status": "У розробці",
-                "live": False,
-                "text": "Робочий простір для команд: реєстрація, онбординг, відновлення пароля та запрошення, з власним REST-сервером.",
-                "stack": "Compose Multiplatform, Ktor, GitHub Actions",
-                "links": [],
-            },
-            {
-                "name": "Spendix",
-                "status": "У розробці",
-                "live": False,
-                "text": "Облік особистих витрат.",
-                "stack": "Kotlin Multiplatform",
-                "links": [],
             },
         ],
         "experience_title": "Досвід",
@@ -276,14 +260,14 @@ def render(lang, c):
         links = "".join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in p["links"])
         links_html = f'\n              <p class="links">{links}</p>' if links else ""
         status_class = "status live" if p["live"] else "status"
+        stack_html = f'\n              <p class="stack">{e(p["stack"])}</p>' if p["stack"] else ""
         return f"""          <li class="row">
             <div>
               <h3>{e(p['name'])}</h3>
               <p class="{status_class}">{e(p['status'])}</p>
             </div>
             <div class="row-body">
-              <p>{e(p['text'])}</p>
-              <p class="stack">{e(p['stack'])}</p>{links_html}
+              <p>{e(p['text'])}</p>{stack_html}{links_html}
             </div>
           </li>"""
 
