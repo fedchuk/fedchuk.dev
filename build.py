@@ -8,20 +8,23 @@ EMAIL = "fedchuk.max@gmail.com"
 TELEGRAM = "maksym_f"
 GITHUB = "fedchuk"
 LINKEDIN = "maksym-fedchuk"
+CV_FILE = "Maksym_Fedchuk_CV.pdf"
 
 CONTENT = {
     "en": {
         "path": "",
         "lang_name": "English",
         "title": "Maksym Fedchuk — Android, iOS and backend developer",
-        "description": "Senior software engineer in Valencia, Spain. Android, iOS with Kotlin Multiplatform, and backends in Ktor and Spring Boot.",
+        "description": "Senior software engineer in Cannes, France. Android, iOS with Kotlin Multiplatform, and backends in Ktor and Spring Boot.",
         "skip": "Skip to content",
         "nav": {"services": "Services", "projects": "Projects", "experience": "Experience", "contact": "Contact"},
         "name": "Maksym Fedchuk",
         "headline": "I build mobile apps and the servers behind them.",
-        "lead": "Senior software engineer based in Valencia, Spain. Native Android, iOS from shared Kotlin code, and the backend your app talks to, from the first screen to the store release and the production server.",
+        "lead": "Senior software engineer based in Cannes, France. Native Android, iOS from shared Kotlin code, and the backend your app talks to, from the first screen to the store release and the production server.",
         "primary": "Discuss a project",
         "secondary": "See projects",
+        "cv": "CV",
+        "cv_download": "Download CV (PDF)",
         "tree_root": "Shared Kotlin: domain, network, storage",
         "tree_label": "One Kotlin codebase, three targets",
         "targets": [
@@ -30,7 +33,7 @@ CONTENT = {
             ("jvmMain", "Server API", "backend"),
         ],
         "services_title": "What I can build for you",
-        "services_intro": "Pick one part or hand over the whole product. I work as a freelancer or as part of your team, remotely or in Valencia.",
+        "services_intro": "Pick one part or hand over the whole product. I work as a freelancer or as part of your team, remotely or on site in Cannes.",
         "services": [
             {
                 "id": "android",
@@ -106,21 +109,23 @@ CONTENT = {
         "contact_title": "Let’s talk",
         "contact_intro": "Write a few lines about your idea or the role. I reply within a day.",
         "channels": [("Telegram", f"https://t.me/{TELEGRAM}", f"@{TELEGRAM}"), ("LinkedIn", f"https://www.linkedin.com/in/{LINKEDIN}", "maksym-fedchuk"), ("GitHub", f"https://github.com/{GITHUB}", GITHUB)],
-        "footer_place": "Valencia, Spain. Remote worldwide.",
+        "footer_place": "Cannes, France. Remote worldwide.",
         "footer_edu": "Kharkiv Polytechnic Institute",
     },
     "uk": {
         "path": "uk/",
         "lang_name": "Українська",
         "title": "Максим Федчук — розробник Android, iOS і бекенду",
-        "description": "Senior software engineer у Валенсії, Іспанія. Android, iOS на Kotlin Multiplatform і бекенд на Ktor та Spring Boot.",
+        "description": "Senior software engineer у Каннах, Франція. Android, iOS на Kotlin Multiplatform і бекенд на Ktor та Spring Boot.",
         "skip": "Перейти до змісту",
         "nav": {"services": "Послуги", "projects": "Проєкти", "experience": "Досвід", "contact": "Контакти"},
         "name": "Максим Федчук",
         "headline": "Створюю мобільні застосунки і сервери для них.",
-        "lead": "Senior software engineer у Валенсії, Іспанія. Нативний Android, iOS зі спільного коду на Kotlin і бекенд, з яким працює ваш застосунок: від першого екрана до релізу в магазині та продакшн-сервера.",
+        "lead": "Senior software engineer у Каннах, Франція. Нативний Android, iOS зі спільного коду на Kotlin і бекенд, з яким працює ваш застосунок: від першого екрана до релізу в магазині та продакшн-сервера.",
         "primary": "Обговорити проєкт",
         "secondary": "Переглянути проєкти",
+        "cv": "Резюме",
+        "cv_download": "Завантажити резюме (PDF)",
         "tree_root": "Спільний Kotlin: логіка, мережа, дані",
         "tree_label": "Одна кодова база на Kotlin, три платформи",
         "targets": [
@@ -129,7 +134,7 @@ CONTENT = {
             ("jvmMain", "Серверне API", "backend"),
         ],
         "services_title": "Що я можу для вас зробити",
-        "services_intro": "Візьму окрему частину або весь продукт. Працюю як фрилансер або у вашій команді, віддалено чи у Валенсії.",
+        "services_intro": "Візьму окрему частину або весь продукт. Працюю як фрилансер або у вашій команді, віддалено чи на місці в Каннах.",
         "services": [
             {
                 "id": "android",
@@ -205,7 +210,7 @@ CONTENT = {
         "contact_title": "Поговорімо",
         "contact_intro": "Напишіть кілька рядків про ідею чи вакансію. Відповідаю протягом дня.",
         "channels": [("Telegram", f"https://t.me/{TELEGRAM}", f"@{TELEGRAM}"), ("LinkedIn", f"https://www.linkedin.com/in/{LINKEDIN}", "maksym-fedchuk"), ("GitHub", f"https://github.com/{GITHUB}", GITHUB)],
-        "footer_place": "Валенсія, Іспанія. Працюю віддалено з усім світом.",
+        "footer_place": "Канни, Франція. Працюю віддалено з усім світом.",
         "footer_edu": "Харківський політехнічний інститут",
     },
 }
@@ -236,7 +241,7 @@ def render(lang, c):
         "name": c["name"],
         "url": f"{SITE_URL}/{c['path']}",
         "jobTitle": "Senior Software Engineer",
-        "address": {"@type": "PostalAddress", "addressLocality": "Valencia", "addressCountry": "ES"},
+        "address": {"@type": "PostalAddress", "addressLocality": "Cannes", "addressCountry": "FR"},
         "sameAs": [f"https://github.com/{GITHUB}", f"https://www.linkedin.com/in/{LINKEDIN}", f"https://t.me/{TELEGRAM}"],
     }
 
@@ -307,7 +312,10 @@ def render(lang, c):
     <meta property="og:url" content="{SITE_URL}/{c['path']}">
     <meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="{prefix}favicon.ico" sizes="48x48">
     <link rel="icon" href="{assets}/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{assets}/apple-touch-icon.png">
+    <link rel="manifest" href="{assets}/site.webmanifest">
     <link rel="preload" href="{assets}/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{assets}/site.css">
     <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
@@ -322,6 +330,7 @@ def render(lang, c):
           <a class="page-link" href="#projects">{e(nav['projects'])}</a>
           <a class="page-link" href="#experience">{e(nav['experience'])}</a>
           <a class="page-link" href="#contact">{e(nav['contact'])}</a>
+          <a class="cv-link" href="{assets}/{CV_FILE}" target="_blank" rel="noopener">{e(c['cv'])}</a>
           {switch}
         </nav>
       </div>
@@ -335,6 +344,7 @@ def render(lang, c):
             <p class="actions">
               <a class="button primary" href="{mailto(c['cta_subject'])}">{e(c['primary'])}</a>
               <a class="button" href="#projects">{e(c['secondary'])}</a>
+              <a class="button" href="{assets}/{CV_FILE}" target="_blank" rel="noopener">{e(c['cv_download'])}</a>
             </p>
           </div>
           <div class="targets" role="group" aria-label="{e(c['tree_label'])}">
@@ -389,6 +399,7 @@ def render(lang, c):
           <ul class="channels">
 {channels}
           </ul>
+          <p><a class="button" href="{assets}/{CV_FILE}" target="_blank" rel="noopener">{e(c['cv_download'])}</a></p>
         </div>
       </section>
     </main>
