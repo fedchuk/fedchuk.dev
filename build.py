@@ -14,13 +14,13 @@ CONTENT = {
     "en": {
         "path": "",
         "lang_name": "English",
-        "title": "Maksym Fedchuk — Android, iOS and backend developer",
-        "description": "Senior software engineer in Cannes, France. Android, iOS with Kotlin Multiplatform, and backends in Ktor and Spring Boot.",
+        "title": "Android & iOS App Developer · KMP, Flutter | Maksym Fedchuk",
+        "description": "Android and iOS app developer in Cannes, France: Kotlin Multiplatform, Flutter and native Kotlin apps, plus backends in Ktor and Spring Boot.",
         "skip": "Skip to content",
         "nav": {"services": "Services", "projects": "Projects", "experience": "Experience", "contact": "Contact"},
         "name": "Maksym Fedchuk",
         "headline": "I build mobile apps and the servers behind them.",
-        "lead": "Senior software engineer based in Cannes, France. Native Android, iOS from shared Kotlin code, and the backend your app talks to, from the first screen to the store release and the production server.",
+        "lead": "Senior software engineer based in Cannes, France. Android and iOS apps in native Kotlin, Kotlin Multiplatform or Flutter, and the backend your app talks to, from the first screen to the store release and the production server.",
         "primary": "Discuss a project",
         "secondary": "See projects",
         "cv": "CV",
@@ -32,26 +32,32 @@ CONTENT = {
             ("iosMain", "iOS app", "ios"),
             ("jvmMain", "Server API", "backend"),
         ],
-        "services_title": "What I can build for you",
+        "services_title": "Android, iOS and backend development",
         "services_intro": "Pick one part or hand over the whole product. I work as a freelancer or as part of your team, remotely or on site in Cannes.",
         "services": [
             {
                 "id": "android",
-                "name": "Android apps",
+                "name": "Android app development",
                 "text": "Native apps in Kotlin and Jetpack Compose: offline-first data, background sync, push notifications, in-app purchases and a clean release to Google Play. I also know Android below the app layer: Android Automotive on AOSP, HAL, CarService and SystemUI.",
                 "stack": "Kotlin, Jetpack Compose, Coroutines, Room, Koin, MVI",
             },
             {
                 "id": "ios",
-                "name": "iOS apps",
+                "name": "iOS app development",
                 "text": "iPhone apps built from the same Kotlin code as Android, with Compose Multiplatform screens or SwiftUI on top of shared logic. Platform features like camera, location and notifications stay native.",
                 "stack": "Compose Multiplatform, SwiftUI, Kotlin/Native",
             },
             {
                 "id": "kmp",
-                "name": "Kotlin Multiplatform",
+                "name": "Kotlin Multiplatform (KMP)",
                 "text": "One codebase for Android and iOS: shared business logic, networking and database, with expect/actual where a platform needs its own code. I can also move an existing Android app to KMP step by step, without a rewrite.",
                 "stack": "KMP, Compose Multiplatform, Ktor client, Room, Koin",
+            },
+            {
+                "id": "flutter",
+                "name": "Flutter apps",
+                "text": "Cross-platform apps in Flutter when one shared UI for Android and iOS is the fastest way to your release: custom designs, animations, Firebase, payments and store publishing. I help you choose between Flutter and Kotlin Multiplatform before the first line of code.",
+                "stack": "Flutter, Dart, Firebase, REST APIs",
             },
             {
                 "id": "backend",
@@ -106,6 +112,15 @@ CONTENT = {
             ("2023", "Diceus", "Insurance app built by a team of three and released to Google Play."),
             ("Earlier", "Apex Tech, Digitain, Paladin Engineering", "Marketplace and courier apps for Alibaba, a cashier app for sports betting, a medical clinic app."),
         ],
+        "faq_title": "FAQ",
+        "faq_intro": "Common questions about mobile app development with me.",
+        "faq": [
+            ("Do you build apps for both Android and iOS?", "Yes. I build native Android apps in Kotlin, and apps for both Android and iOS from one codebase with Kotlin Multiplatform or Flutter. I take care of publishing to Google Play and the App Store."),
+            ("Kotlin Multiplatform or Flutter: which should I choose?", "Flutter shares the whole UI and is often the fastest way to a first release with a custom design. Kotlin Multiplatform shares business logic while keeping native performance and platform features, and it fits well if you already have an Android app or a Kotlin backend. I recommend one after looking at your project."),
+            ("Can you build the backend for my app too?", "Yes. I build REST APIs and admin panels with Ktor and Spring Boot on PostgreSQL, with authentication, payments and real-time updates, and deploy them with Docker and CI/CD to a server you own."),
+            ("Can you take over an existing app?", "Yes. I can update and fix an existing Android app, add new features, or move it to Kotlin Multiplatform step by step to get an iOS version without a full rewrite."),
+            ("How do we start?", "Write me a few lines about your idea. I reply within a day, ask the questions that matter and send you an estimate of time and cost."),
+        ],
         "contact_title": "Let’s talk",
         "contact_intro": "Write a few lines about your idea or the role. I reply within a day.",
         "channels": [("Telegram", f"https://t.me/{TELEGRAM}", f"@{TELEGRAM}"), ("LinkedIn", f"https://www.linkedin.com/in/{LINKEDIN}", "maksym-fedchuk"), ("GitHub", f"https://github.com/{GITHUB}", GITHUB)],
@@ -115,13 +130,13 @@ CONTENT = {
     "uk": {
         "path": "uk/",
         "lang_name": "Українська",
-        "title": "Максим Федчук — розробник Android, iOS і бекенду",
-        "description": "Senior software engineer у Каннах, Франція. Android, iOS на Kotlin Multiplatform і бекенд на Ktor та Spring Boot.",
+        "title": "Розробка Android та iOS застосунків · KMP, Flutter | Максим Федчук",
+        "description": "Розробка застосунків для Android та iOS: Kotlin Multiplatform, Flutter, нативний Kotlin і бекенд на Ktor та Spring Boot. Канни, Франція.",
         "skip": "Перейти до змісту",
         "nav": {"services": "Послуги", "projects": "Проєкти", "experience": "Досвід", "contact": "Контакти"},
         "name": "Максим Федчук",
         "headline": "Створюю мобільні застосунки і сервери для них.",
-        "lead": "Senior software engineer у Каннах, Франція. Нативний Android, iOS зі спільного коду на Kotlin і бекенд, з яким працює ваш застосунок: від першого екрана до релізу в магазині та продакшн-сервера.",
+        "lead": "Senior software engineer у Каннах, Франція. Застосунки для Android та iOS на нативному Kotlin, Kotlin Multiplatform чи Flutter і бекенд, з яким працює ваш застосунок: від першого екрана до релізу в магазині та продакшн-сервера.",
         "primary": "Обговорити проєкт",
         "secondary": "Переглянути проєкти",
         "cv": "Резюме",
@@ -133,26 +148,32 @@ CONTENT = {
             ("iosMain", "iOS-застосунок", "ios"),
             ("jvmMain", "Серверне API", "backend"),
         ],
-        "services_title": "Що я можу для вас зробити",
+        "services_title": "Розробка Android, iOS і бекенду",
         "services_intro": "Візьму окрему частину або весь продукт. Працюю як фрилансер або у вашій команді, віддалено чи на місці в Каннах.",
         "services": [
             {
                 "id": "android",
-                "name": "Android-застосунки",
+                "name": "Розробка Android-застосунків",
                 "text": "Нативні застосунки на Kotlin і Jetpack Compose: робота офлайн, фонова синхронізація, push-сповіщення, покупки в застосунку та акуратний реліз у Google Play. Знаю Android і нижче рівня застосунків: Android Automotive на AOSP, HAL, CarService і SystemUI.",
                 "stack": "Kotlin, Jetpack Compose, Coroutines, Room, Koin, MVI",
             },
             {
                 "id": "ios",
-                "name": "iOS-застосунки",
+                "name": "Розробка iOS-застосунків",
                 "text": "Застосунки для iPhone на тому ж коді Kotlin, що й Android: екрани на Compose Multiplatform або SwiftUI поверх спільної логіки. Камера, геолокація і сповіщення лишаються нативними.",
                 "stack": "Compose Multiplatform, SwiftUI, Kotlin/Native",
             },
             {
                 "id": "kmp",
-                "name": "Kotlin Multiplatform",
+                "name": "Kotlin Multiplatform (KMP)",
                 "text": "Одна кодова база для Android та iOS: спільні бізнес-логіка, мережа й база даних, а expect/actual там, де платформі потрібен власний код. Можу поступово перевести наявний Android-застосунок на KMP без переписування з нуля.",
                 "stack": "KMP, Compose Multiplatform, Ktor client, Room, Koin",
+            },
+            {
+                "id": "flutter",
+                "name": "Застосунки на Flutter",
+                "text": "Кросплатформні застосунки на Flutter, коли спільний інтерфейс для Android та iOS — найшвидший шлях до релізу: власний дизайн, анімації, Firebase, платежі й публікація в магазинах. Допоможу обрати між Flutter і Kotlin Multiplatform ще до першого рядка коду.",
+                "stack": "Flutter, Dart, Firebase, REST API",
             },
             {
                 "id": "backend",
@@ -207,6 +228,15 @@ CONTENT = {
             ("2023", "Diceus", "Страховий застосунок, створений командою з трьох людей і випущений у Google Play."),
             ("Раніше", "Apex Tech, Digitain, Paladin Engineering", "Маркетплейс і застосунок для кур’єрів для Alibaba, касовий застосунок для ставок на спорт, застосунок медичної клініки."),
         ],
+        "faq_title": "Часті запитання",
+        "faq_intro": "Що зазвичай питають про розробку мобільних застосунків.",
+        "faq": [
+            ("Ви робите застосунки і для Android, і для iOS?", "Так. Пишу нативні Android-застосунки на Kotlin, а для обох платформ — одну кодову базу на Kotlin Multiplatform або Flutter. Публікацію в Google Play та App Store беру на себе."),
+            ("Kotlin Multiplatform чи Flutter: що обрати?", "Flutter робить спільним увесь інтерфейс і часто найшвидше веде до першого релізу з власним дизайном. Kotlin Multiplatform робить спільною бізнес-логіку, зберігаючи нативну швидкодію та можливості платформ, і добре підходить, якщо у вас уже є Android-застосунок чи бекенд на Kotlin. Пораджу після знайомства з проєктом."),
+            ("Чи можете ви зробити і бекенд для застосунку?", "Так. Роблю REST API та адмінпанелі на Ktor і Spring Boot з PostgreSQL: автентифікація, платежі, оновлення в реальному часі. Розгортаю через Docker і CI/CD на вашому сервері."),
+            ("Чи візьметеся за наявний застосунок?", "Так. Можу оновити й виправити наявний Android-застосунок, додати нові функції або поступово перевести його на Kotlin Multiplatform, щоб отримати версію для iOS без переписування з нуля."),
+            ("З чого почати?", "Напишіть кілька рядків про ідею. Я відповім протягом дня, поставлю важливі запитання й надішлю оцінку термінів і вартості."),
+        ],
         "contact_title": "Поговорімо",
         "contact_intro": "Напишіть кілька рядків про ідею чи вакансію. Відповідаю протягом дня.",
         "channels": [("Telegram", f"https://t.me/{TELEGRAM}", f"@{TELEGRAM}"), ("LinkedIn", f"https://www.linkedin.com/in/{LINKEDIN}", "maksym-fedchuk"), ("GitHub", f"https://github.com/{GITHUB}", GITHUB)],
@@ -243,7 +273,25 @@ def render(lang, c):
         "jobTitle": "Senior Software Engineer",
         "address": {"@type": "PostalAddress", "addressLocality": "Cannes", "addressCountry": "FR"},
         "sameAs": [f"https://github.com/{GITHUB}", f"https://www.linkedin.com/in/{LINKEDIN}", f"https://t.me/{TELEGRAM}"],
+        "knowsAbout": ["Android app development", "iOS app development", "Kotlin Multiplatform", "Compose Multiplatform", "Flutter", "Kotlin", "Jetpack Compose", "Ktor", "Spring Boot", "REST API", "PostgreSQL"],
     }
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]
+        ],
+    }
+    faq = "\n".join(
+        f"""          <li class="row">
+            <h3>{e(q)}</h3>
+            <div class="row-body">
+              <p>{e(a)}</p>
+            </div>
+          </li>"""
+        for q, a in c["faq"]
+    )
+    og_locale = "en_US" if lang == "en" else "uk_UA"
 
     targets = "\n".join(
         f'            <li><a href="#{anchor}"><code>{e(source)}</code><b>{e(label)}</b></a></li>'
@@ -307,6 +355,8 @@ def render(lang, c):
 {alternates}
     <link rel="alternate" hreflang="x-default" href="{SITE_URL}/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="fedchuk.dev">
+    <meta property="og:locale" content="{og_locale}">
     <meta property="og:title" content="{e(c['title'])}">
     <meta property="og:description" content="{e(c['description'])}">
     <meta property="og:url" content="{SITE_URL}/{c['path']}">
@@ -319,6 +369,7 @@ def render(lang, c):
     <link rel="preload" href="{assets}/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{assets}/site.css">
     <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
+    <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   </head>
   <body>
     <a class="skip" href="#main">{e(c['skip'])}</a>
@@ -389,6 +440,17 @@ def render(lang, c):
           </ol>
         </div>
       </section>
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-title">{e(c['faq_title'])}</h2>
+            <p>{e(c['faq_intro'])}</p>
+          </div>
+          <ul class="rows">
+{faq}
+          </ul>
+        </div>
+      </section>
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <div class="section-head">
@@ -420,6 +482,20 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(lang, content), encoding="utf-8")
         print(f"wrote {target.relative_to(ROOT)}")
+    links = "".join(
+        f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE_URL}/{data["path"]}"/>' for code, data in CONTENT.items()
+    ) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
+    urls = "".join(
+        f"\n  <url>\n    <loc>{SITE_URL}/{data['path']}</loc>{links}\n  </url>" for data in CONTENT.values()
+    )
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+        f"{urls}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    print("wrote sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":
