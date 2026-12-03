@@ -714,9 +714,20 @@ def render(lang, c):
     alternates = "\n".join(
         f'    <link rel="alternate" hreflang="{code}" href="{SITE_URL}/{data["path"]}">' for code, data in CONTENT.items()
     )
-    switch = "".join(
-        f'<a class="lang" href="{prefix}{data["path"] or "./"}" hreflang="{code}" lang="{code}" title="{e(data["lang_name"])}">{e(data["lang_short"])}</a>'
-        for code, data in other
+    lang_items = "".join(
+        f'<li><a href="{prefix}{data["path"] or "./"}" hreflang="{code}" lang="{code}"'
+        + (' aria-current="true"' if code == lang else "")
+        + f'><span class="lang-code">{e(data["lang_short"])}</span>{e(data["lang_name"])}</a></li>'
+        for code, data in CONTENT.items()
+    )
+    switch = (
+        f'<details class="lang-menu">'
+        f'<summary aria-label="{e(c["lang_name"])}">'
+        '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+        '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>'
+        f'<span>{e(c["lang_short"])}</span>'
+        '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+        f'</summary><ul>{lang_items}</ul></details>'
     )
     person = {
         "@context": "https://schema.org",
@@ -924,6 +935,21 @@ def render(lang, c):
         <p>{e(c['footer_edu'])}</p>
       </div>
     </footer>
+    <script>
+      (() => {{
+        const menu = document.querySelector(".lang-menu");
+        if (!menu) return;
+        document.addEventListener("click", (event) => {{
+          if (!menu.contains(event.target)) menu.open = false;
+        }});
+        document.addEventListener("keydown", (event) => {{
+          if (event.key === "Escape" && menu.open) {{
+            menu.open = false;
+            menu.querySelector("summary").focus();
+          }}
+        }});
+      }})();
+    </script>
   </body>
 </html>
 """
