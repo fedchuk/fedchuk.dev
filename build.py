@@ -1,3 +1,4 @@
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -9,6 +10,8 @@ TELEGRAM = "maksym_f"
 GITHUB = "fedchuk"
 LINKEDIN = "maksym-fedchuk"
 CV_FILE = "Maksym_Fedchuk_CV.pdf"
+# Changes whenever site.css changes, so browsers and the CDN load the new styles at once.
+CSS_VERSION = hashlib.sha256((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
 
 CONTENT = {
     "en": {
@@ -723,10 +726,10 @@ def render(lang, c):
     switch = (
         f'<details class="lang-menu">'
         f'<summary aria-label="{e(c["lang_name"])}">'
-        '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+        '<svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
         '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>'
         f'<span>{e(c["lang_short"])}</span>'
-        '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+        '<svg class="chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
         f'</summary><ul>{lang_items}</ul></details>'
     )
     person = {
@@ -831,7 +834,7 @@ def render(lang, c):
     <link rel="apple-touch-icon" href="{assets}/apple-touch-icon.png">
     <link rel="manifest" href="{assets}/site.webmanifest">
     <link rel="preload" href="{assets}/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{assets}/site.css">
+    <link rel="stylesheet" href="{assets}/site.css?v={CSS_VERSION}">
     <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
     <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   </head>
