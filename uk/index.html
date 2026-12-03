@@ -40,7 +40,7 @@
           <a class="page-link" href="#experience">Досвід</a>
           <a class="page-link" href="#contact">Контакти</a>
           <a class="cv-link" href="../assets/Maksym_Fedchuk_CV.pdf" target="_blank" rel="noopener">Резюме</a>
-          <a class="lang" href=".././" hreflang="en" lang="en" title="English">EN</a><a class="lang" href="../fr/" hreflang="fr" lang="fr" title="Français">FR</a><a class="lang" href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a><a class="lang" href="../ru/" hreflang="ru" lang="ru" title="Русский">RU</a>
+          <details class="lang-menu"><summary aria-label="Українська"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>UA</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href=".././" hreflang="en" lang="en"><span class="lang-code">EN</span>English</a></li><li><a href="../uk/" hreflang="uk" lang="uk" aria-current="true"><span class="lang-code">UA</span>Українська</a></li><li><a href="../fr/" hreflang="fr" lang="fr"><span class="lang-code">FR</span>Français</a></li><li><a href="../de/" hreflang="de" lang="de"><span class="lang-code">DE</span>Deutsch</a></li><li><a href="../ru/" hreflang="ru" lang="ru"><span class="lang-code">RU</span>Русский</a></li></ul></details>
         </nav>
       </div>
     </header>
@@ -300,5 +300,20 @@
         <p>Харківський політехнічний інститут</p>
       </div>
     </footer>
+    <script>
+      (() => {
+        const menu = document.querySelector(".lang-menu");
+        if (!menu) return;
+        document.addEventListener("click", (event) => {
+          if (!menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && menu.open) {
+            menu.open = false;
+            menu.querySelector("summary").focus();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
