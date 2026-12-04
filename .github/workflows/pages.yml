@@ -30,7 +30,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r index.html uk fr de ru assets favicon.ico robots.txt sitemap.xml CNAME .nojekyll _site/
+          cp -r index.html uk fr de ru assets favicon.ico robots.txt sitemap.xml app-ads.txt CNAME .nojekyll _site/
 
       - uses: actions/configure-pages@v5
 
