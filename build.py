@@ -13,6 +13,23 @@ CV_FILE = "Maksym_Fedchuk_CV.pdf"
 # Changes whenever site.css changes, so browsers and the CDN load the new styles at once.
 CSS_VERSION = hashlib.sha256((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
 
+# Kind and technologies of each project, the same in every language. They drive the project filters.
+PROJECT_TAGS = {
+    "Worktick": ("app", ["kmp", "backend"]),
+    "Spendix": ("app", ["kmp"]),
+    "Passly": ("app", ["backend"]),
+    "Wordstack": ("app", ["kmp"]),
+    "Taffrail": ("app", ["kmp"]),
+    "Plugly": ("app", ["flutter"]),
+    "Debertz": ("game", ["kmp"]),
+    "Baraja Viva": ("game", ["kmp"]),
+    "Belote Vive": ("game", ["kmp"]),
+    "Route 1000 km": ("game", ["kmp"]),
+}
+KINDS = ["app", "game"]
+TECHS = ["kmp", "flutter", "backend"]
+TECH_NAMES = {"kmp": "KMP", "flutter": "Flutter"}
+
 CONTENT = {
     "en": {
         "path": "",
@@ -93,6 +110,15 @@ CONTENT = {
         "cta_subject": "Project inquiry",
         "projects_title": "Projects",
         "projects_intro": "Products I designed and built end to end, from database to app screens.",
+        "filters": {
+            "kind": "Show",
+            "all": "All",
+            "app": "Apps",
+            "game": "Games",
+            "tech": "Technology",
+            "backend": "Backend",
+            "empty": "Nothing here yet for this combination.",
+        },
         "projects": [
             {
                 "name": "Worktick",
@@ -278,6 +304,15 @@ CONTENT = {
         "cta_subject": "Запит щодо проєкту",
         "projects_title": "Проєкти",
         "projects_intro": "Продукти, які я спроєктував і створив повністю: від бази даних до екранів застосунку.",
+        "filters": {
+            "kind": "Показати",
+            "all": "Усі",
+            "app": "Застосунки",
+            "game": "Ігри",
+            "tech": "Технологія",
+            "backend": "Бекенд",
+            "empty": "Для такого поєднання поки нічого немає.",
+        },
         "projects": [
             {
                 "name": "Worktick",
@@ -463,6 +498,15 @@ CONTENT = {
         "cta_subject": "Demande de projet",
         "projects_title": "Projets",
         "projects_intro": "Des produits que j’ai conçus et développés de bout en bout, de la base de données aux écrans de l’application.",
+        "filters": {
+            "kind": "Afficher",
+            "all": "Tout",
+            "app": "Applications",
+            "game": "Jeux",
+            "tech": "Technologie",
+            "backend": "Backend",
+            "empty": "Rien pour cette combinaison pour l’instant.",
+        },
         "projects": [
             {
                 "name": "Worktick",
@@ -648,6 +692,15 @@ CONTENT = {
         "cta_subject": "Projektanfrage",
         "projects_title": "Projekte",
         "projects_intro": "Produkte, die ich von der Datenbank bis zu den App-Screens selbst konzipiert und gebaut habe.",
+        "filters": {
+            "kind": "Anzeigen",
+            "all": "Alle",
+            "app": "Apps",
+            "game": "Spiele",
+            "tech": "Technologie",
+            "backend": "Backend",
+            "empty": "Für diese Kombination gibt es noch nichts.",
+        },
         "projects": [
             {
                 "name": "Worktick",
@@ -833,6 +886,15 @@ CONTENT = {
         "cta_subject": "Запрос по проекту",
         "projects_title": "Проекты",
         "projects_intro": "Продукты, которые я спроектировал и сделал целиком, от базы данных до экранов приложения.",
+        "filters": {
+            "kind": "Показать",
+            "all": "Все",
+            "app": "Приложения",
+            "game": "Игры",
+            "tech": "Технология",
+            "backend": "Бэкенд",
+            "empty": "Для такого сочетания пока ничего нет.",
+        },
         "projects": [
             {
                 "name": "Worktick",
@@ -1021,7 +1083,8 @@ def render(lang, c):
         links_html = f'\n              <p class="links">{links}</p>' if links else ""
         status_class = "status live" if p["live"] else "status"
         stack_html = f'\n              <p class="stack">{e(p["stack"])}</p>' if p["stack"] else ""
-        return f"""          <li class="row">
+        kind, techs = PROJECT_TAGS[p["name"]]
+        return f"""          <li class="row" data-kind="{kind}" data-tech="{' '.join(techs)}">
             <div>
               <h3>{e(p['name'])}</h3>
               <p class="{status_class}">{e(p['status'])}</p>
@@ -1032,6 +1095,18 @@ def render(lang, c):
           </li>"""
 
     projects = "\n".join(project(p) for p in c["projects"])
+
+    f = c["filters"]
+
+    def chips(group, values, label):
+        buttons = [f'<button type="button" data-{group}="" aria-pressed="true">{e(f["all"])}</button>']
+        buttons += [f'<button type="button" data-{group}="{v}" aria-pressed="false">{e(label(v))}</button>' for v in values]
+        return "".join(buttons)
+
+    filters = f"""          <div class="filters" hidden>
+            <div class="chips" role="group" aria-label="{e(f['kind'])}">{chips("kind", KINDS, lambda v: f[v])}</div>
+            <div class="chips" role="group" aria-label="{e(f['tech'])}">{chips("tech", TECHS, lambda v: TECH_NAMES.get(v) or f[v])}</div>
+          </div>"""
 
     experience = "\n".join(
         f"""          <li class="row">
@@ -1131,9 +1206,11 @@ def render(lang, c):
             <h2 id="projects-title">{e(c['projects_title'])}</h2>
             <p>{e(c['projects_intro'])}</p>
           </div>
-          <ul class="rows">
+{filters}
+          <ul class="rows projects">
 {projects}
           </ul>
+          <p class="filters-empty" hidden>{e(f['empty'])}</p>
         </div>
       </section>
       <section class="section" id="experience" aria-labelledby="experience-title">
@@ -1179,6 +1256,38 @@ def render(lang, c):
       </div>
     </footer>
     <script>
+      (() => {{
+        const filters = document.querySelector(".filters");
+        if (!filters) return;
+        const rows = [...document.querySelectorAll(".projects .row")];
+        const empty = document.querySelector(".filters-empty");
+        const state = {{ kind: "", tech: "" }};
+        const groupOf = (button) => ("kind" in button.dataset ? "kind" : "tech");
+        const apply = () => {{
+          let first = true;
+          for (const row of rows) {{
+            const show = (!state.kind || row.dataset.kind === state.kind)
+              && (!state.tech || row.dataset.tech.split(" ").includes(state.tech));
+            row.hidden = !show;
+            row.classList.toggle("first", show && first);
+            if (show) first = false;
+          }}
+          empty.hidden = !first;
+          for (const button of filters.querySelectorAll("button")) {{
+            const group = groupOf(button);
+            button.setAttribute("aria-pressed", String(button.dataset[group] === state[group]));
+          }}
+        }};
+        filters.addEventListener("click", (event) => {{
+          const button = event.target.closest("button");
+          if (!button) return;
+          const group = groupOf(button);
+          state[group] = button.dataset[group];
+          apply();
+        }});
+        filters.hidden = false;
+        apply();
+      }})();
       (() => {{
         const menu = document.querySelector(".lang-menu");
         if (!menu) return;

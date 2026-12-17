@@ -612,3 +612,53 @@ p {
     display: none;
   }
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.filters[hidden],
+.filters-empty[hidden],
+.projects .row[hidden] {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  cursor: pointer;
+}
+
+.chips button:hover {
+  border-color: var(--accent);
+}
+
+.chips button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.projects .row.first {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.filters-empty {
+  color: var(--muted);
+}
