@@ -14,18 +14,26 @@ CV_FILE = "Maksym_Fedchuk_CV.pdf"
 CSS_VERSION = hashlib.sha256((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
 
 # Kind and technologies of each project, the same in every language. They drive the project filters.
+# Keyed by a link the project has in every language, because project names are translated.
 PROJECT_TAGS = {
-    "Worktick": ("app", ["kmp", "backend"]),
-    "Spendix": ("app", ["kmp"]),
-    "Passly": ("app", ["backend"]),
-    "Wordstack": ("app", ["kmp"]),
-    "Taffrail": ("app", ["kmp"]),
-    "Plugly": ("app", ["flutter"]),
-    "Debertz": ("game", ["kmp"]),
-    "Baraja Viva": ("game", ["kmp"]),
-    "Belote Vive": ("game", ["kmp"]),
-    "Route 1000 km": ("game", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=com.getworktick.app": ("app", ["kmp", "backend"]),
+    "https://play.google.com/store/apps/details?id=com.fedchuk.spendix": ("app", ["kmp"]),
+    "https://github.com/fedchuk/passly-server": ("app", ["backend"]),
+    "https://play.google.com/store/apps/details?id=com.wordstack.wordstack": ("app", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=dev.fedchuk.taffrail": ("app", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=dev.fedchuk.plugly": ("app", ["flutter"]),
+    "https://play.google.com/store/apps/details?id=com.fedchuk.deberc": ("game", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=com.fedchuk.barajaviva": ("game", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=com.fedchuk.belotevive": ("game", ["kmp"]),
+    "https://play.google.com/store/apps/details?id=dev.fedchuk.route1000": ("game", ["kmp"]),
 }
+
+
+def project_tags(p):
+    tags = [PROJECT_TAGS[url] for _, url in p["links"] if url in PROJECT_TAGS]
+    if len(tags) != 1:
+        raise SystemExit(f"Project {p['name']!r}: add exactly one of its links to PROJECT_TAGS")
+    return tags[0]
 KINDS = ["app", "game"]
 TECHS = ["kmp", "flutter", "backend"]
 TECH_NAMES = {"kmp": "KMP", "flutter": "Flutter"}
@@ -1083,7 +1091,7 @@ def render(lang, c):
         links_html = f'\n              <p class="links">{links}</p>' if links else ""
         status_class = "status live" if p["live"] else "status"
         stack_html = f'\n              <p class="stack">{e(p["stack"])}</p>' if p["stack"] else ""
-        kind, techs = PROJECT_TAGS[p["name"]]
+        kind, techs = project_tags(p)
         return f"""          <li class="row" data-kind="{kind}" data-tech="{' '.join(techs)}">
             <div>
               <h3>{e(p['name'])}</h3>
